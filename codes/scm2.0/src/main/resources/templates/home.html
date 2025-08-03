@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            margin: auto;
+            width: 50%;
+            padding: 30px;
+            background: #e2e2e2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 data-th-text="${name}"></h1>
+        <h2 >github : </h2> 
+        <a th:href="${githubRepository}">Click here to login</a>
+
+        <p>
+           Indian poetry has a long and illustrious history dating back to the Vedic period, around 1500 BCE. 
+           The Vedas, the oldest sacred texts of Hinduism, contain hymns and prayers composed in verse.
+
+           In the classical period, between 200 BCE and 1200 CE, Sanskrit literature flourished,
+            producing epic poems like the Ramayana and the Mahabharata, as well as lyrical poetry,
+            drama, and philosophical works. Notable poets from this period include Kalidasa, Bhartrihari,
+            and Bhavabhuti.
+        </p>
+    </div>
+</body>
+</html>

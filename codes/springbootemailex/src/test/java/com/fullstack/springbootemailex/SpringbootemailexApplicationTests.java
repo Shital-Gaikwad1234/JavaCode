@@ -1,0 +1,13 @@
+package com.fullstack.springbootemailex;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class SpringbootemailexApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}

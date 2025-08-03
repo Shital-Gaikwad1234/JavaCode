@@ -1,0 +1,132 @@
+#### Swagger new dependency add :
+
+<dependency>
+    <groupId>org.springdoc</groupId>
+    <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+    <version>2.8.5</version>
+</dependency>
+
+===================================================
+
+Application.properties
+-------------------------
+springdoc.swagger-ui.url=/v3/api-docs 
+
+=============================================
+
+Create a springBootProject :
+
+dependency : MySQL , web , devtool, jpa
+
+------
+Employee.class
+
+@Entity 
+@Table
+@Id
+@GeneratedValue(Strategy=GenerationType.IDENTITY)
+
+------
+DaoImpl
+@Repository
+@Autowired
+
+private EntityManager entitymanager
+
+List<Employee> get(){
+  Session currentSession=entityManager.unwrap(Session.class);
+Query<Employee> query=currentSession.createQuery("fro Employee",Employee.class);
+List<Employee> list= query.getResultList();
+
+}
+-------------
+ServiceImpl
+@Service
+@Transactional
+
+@Autowired 
+EmployeeDao employeedaoimpl
+-----------------
+
+EmployeeController
+@RestController
+@RequestMapping("/api")
+
+@RequestMapping("/employee")
+
+---------------------------------
+pom.xml
+<properties>
+  <java.version>1.8</java.version>
+  <start-class> packagename.main_class_name</start-class>
+</properties>
+
+---------------------------
+
+Once complete then maven build ---> package----> run
+check n target folder
+
+
+===================================================
+
+#### application.yaml 
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/hrmdb?useSSL=false&serverTimezone=UTC
+    username: root
+    password: Shitalg@8042
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 10
+      idle-timeout: 30000
+      connection-timeout: 30000
+      max-lifetime: 60000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+
+    //OathAuthetication :
+
+spring:
+security:
+oauth2:
+client:
+registration:
+google :
+clientId: your_client_id
+clientSecret: your_client_secret
+
+    ===============================================
+    application.properties
+    
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.datasource.url=jdbc:mysql://localhost:3306/hrmdb?createDatabaseIfNotExist=true
+spring.datasource.username=root
+spring.datasource.password=root
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
+spring.jpa.generate-ddl=true
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.hibernate.ddl=true
+spring.jpa.show-sql=true
+
+--------------------------------
+
+
+
+
